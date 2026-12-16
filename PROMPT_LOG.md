@@ -216,3 +216,42 @@ the site satisfies all of them]
 ```
 my skills: Java, Python, SQL, HTML, CSS, JavaScript, Microsoft Office Suite, English, Hindi, Spanish
 ```
+
+### Prompt 37 _(provided as an attached specification document)_
+```
+Rebuild my portfolio as an "open book" website. [Full ~200-line spec attached as
+claude-code-prompt-book-website.md.] The home page shows a book already open on a
+desk; each section is a chapter reached by turning pages, wrapping a fast, real-HTML
+site with shareable URLs, keyboard support and a separate mobile layout.
+
+Key requirements: remove old projects (This Portfolio Website, Crossy Road, Guess the
+Weather, Ask Atin, Classwork Organizer, Heard It, Idea Storer, SkillBridge) and the
+Connex AI experience; show my OK before deleting any files. Keep headshot.png. Put all
+content in one data file so placeholders can be filled without touching layout code;
+never invent facts — write unknowns as [ALL-CAPS BRACKETED] placeholders and highlight
+them. Chapters: Home, About, Projects, Experience, Leadership, Outside of Work, Connect,
+Notes to the Author (a Supabase-backed guestbook with seed-note fallback). Projects
+(TailorTab, Riseva, + 3 placeholder projects) and roles each get a summary page with a
+"Read the full story" deep-dive foldout. Page turning via contents rows, page corners,
+edge arrows, arrow keys, scroll (one flip per gesture) and swipe; hash URLs per chapter
+and item; respect prefers-reduced-motion; mobile layout at 375px with a compact chapter
+menu. Persistent header with brand + Resume/Email. Build plan first, then build; list
+every placeholder and explain deployment when done.
+```
+
+---
+
+## Open-book rebuild (Prompt 37)
+
+The site was rebuilt from a single-page layout into an interactive "open book."
+Architecture (plain HTML/CSS/JS, no build step, deploys as-is on GitHub Pages):
+
+- **`index.html`** — shell: persistent header, book stage, foldout, ribbon tabs.
+- **`content.js`** — all content and every `[PLACEHOLDER]`; the only file to edit to fill things in.
+- **`app.js`** — the engine: a custom CSS-3D page-flip (keeps real selectable text and
+  links, unlike a flip library), hash routing + history, keyboard/scroll/swipe input,
+  deep-dive foldouts, and the guestbook.
+- **`style.css`** — book visual design, responsive (single-page below 768px), reduced-motion.
+- **`config.js`** + **`supabase-setup.sql`** — guestbook backend (Supabase, loaded lazily
+  only when configured; falls back to local seed notes with a "coming soon" form).
+- **`resume.pdf`**, **`og-image.png`** — placeholders to replace with real files.

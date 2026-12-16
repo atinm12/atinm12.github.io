@@ -1,385 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- used AI to develop the page structure; layout based on a design mockup provided by Atin Mathur -->
+  <!-- Built with AI (Claude) per Atin Mathur's "open book" portfolio rebuild spec.
+       All content lives in content.js; layout/engine in app.js; styling in style.css. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atin Mathur</title>
-  <!-- Fonts (Google Fonts) with system fallbacks; styling lives in style.css -->
+  <title>Atin Mathur — Information Systems × HCI</title>
+  <meta name="description" content="Atin Mathur — Carnegie Mellon Information Systems & HCI. AI engineering, learning-science research, and products from hackathon wins to Chrome extensions.">
+
+  <!-- Open Graph preview (placeholder image — replace og-image.png with a real 1200×630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atin Mathur — Information Systems × HCI">
+  <meta property="og:description" content="AI engineering, learning-science research, and products I've shipped.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:url" content="https://atinm12.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts: Fraunces (headings), Inter (body), Caveat (guestbook accent) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== Top bar ===== -->
-  <!-- used AI to build the top bar; AM monogram drawn as inline SVG -->
-  <header class="topbar">
-    <!-- used AI to add a pickleball that continuously bounces across the top bar -->
-    <span class="bounce-track" aria-hidden="true"><span class="bounce-hop"><span class="bounce-ball"></span></span></span>
-    <div class="topbar-inner">
-      <a class="brand" href="#bio">
-        <span class="wordmark">ATIN MATHUR</span>
-      </a>
-      <nav class="topnav" aria-label="Primary">
-        <a href="#bio">BIO</a>
-        <a href="#experience">EXPERIENCE</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
-    </div>
+  <!-- ===== Persistent header (outside the book) ===== -->
+  <header class="site-header">
+    <button class="brand" id="brand" aria-label="Back to the home spread">Atin Mathur</button>
+    <nav class="header-right" aria-label="Quick links">
+      <a id="header-resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a id="header-email" href="mailto:atinm@andrew.cmu.edu">Email</a>
+      <button class="header-menu-btn" id="menu-btn" aria-label="Open chapter menu" aria-expanded="false">☰</button>
+    </nav>
+    <div class="header-menu" id="header-menu" role="menu" aria-label="Chapters"></div>
   </header>
 
-  <div class="wrap">
+  <!-- ===== Book stage ===== -->
+  <main class="stage">
+    <button class="edge-arrow edge-prev" id="edge-prev" aria-label="Previous page">‹</button>
 
-    <!-- ===== 01 · Bio ===== -->
-    <!-- used AI to build the Bio/hero section; bio text written by Atin Mathur -->
-    <section class="sec" id="bio">
-      <div class="rail">
-        <div class="rnum">01</div>
-        <div class="rlbl">BIO</div>
-        <span class="pb pb-rail rdot" aria-hidden="true"></span>
+    <div class="book" id="book" aria-label="Portfolio, presented as an open book" role="region">
+      <div class="static-left" id="static-left" aria-hidden="true"></div>
+      <div class="leaves" id="leaves"></div>
+      <div class="spine" aria-hidden="true"></div>
+      <div class="ribbons" id="ribbons" role="tablist" aria-label="Jump to chapter"></div>
+      <div class="chapter-hint" id="chapter-hint" aria-hidden="true"></div>
+      <div class="m-mobile-arrows" aria-hidden="true">
+        <button class="edge-arrow" id="m-prev" aria-label="Previous page">‹</button>
+        <button class="edge-arrow" id="m-next" aria-label="Next page">›</button>
       </div>
-      <div class="body">
-        <div class="hero">
-          <div class="hero-text">
-            <h1 class="hero-name">Atin<br>Mathur</h1>
-            <p class="hero-sub">Information Systems &times; HCI</p>
-            <div class="hero-underline"></div>
-            <p class="hero-lead">Hi! My name is Atin Mathur and I'm from Princeton, NJ. I'm a student at Carnegie Mellon University majoring in <strong>Information Systems</strong> and <strong>Human-Computer Interaction</strong>. On campus, you can find me in different organizations around campus, taking classes, or eating halal food.</p>
-          </div>
+    </div>
 
-          <div class="hero-media">
-            <!-- Decorative pickleball + dashed bounce arc (no label), pointing toward the headshot -->
-            <div class="hero-deco" aria-hidden="true">
-              <svg viewBox="0 0 210 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <image href="pickleball.png" x="6" y="38" width="28" height="28"/>
-                <path d="M38 54 C 90 6, 150 6, 168 40 L176 58 L196 20" stroke="#17281a" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>
-              </svg>
-            </div>
-            <!-- Headshot: save the photo as headshot.png in the repo root (next to index.html) -->
-            <img class="headshot" src="headshot.png" alt="Atin Mathur" width="1022" height="1192">
-          </div>
-        </div>
+    <button class="edge-arrow edge-next" id="edge-next" aria-label="Next page">›</button>
+  </main>
 
-        <!-- used AI to build the Interests & Skills chip groups; interests inferred from bio, skills provided by Atin Mathur -->
-        <div class="about-extra">
-          <div class="about-group">
-            <p class="about-label">Interests</p>
-            <ul class="chips">
-              <li>Human-Computer Interaction</li>
-              <li>AI in Education</li>
-              <li>Product Design</li>
-              <li>Halal Food</li>
-            </ul>
-          </div>
-          <div class="about-group">
-            <p class="about-label">Skills</p>
-            <ul class="chips">
-              <li>Java</li>
-              <li>Python</li>
-              <li>SQL</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>Microsoft Office Suite</li>
-              <li>English</li>
-              <li>Hindi</li>
-              <li>Spanish</li>
-            </ul>
-          </div>
-        </div>
+  <!-- ===== Deep-dive / full-story foldout ===== -->
+  <div class="foldout-backdrop" id="foldout" role="dialog" aria-modal="true" aria-label="Full story">
+    <div class="foldout">
+      <div class="foldout-bar">
+        <button class="back-btn" id="foldout-back">← Back to the book</button>
       </div>
-    </section>
-
-    <!-- ===== 02 · Experience ===== -->
-    <!-- used AI to build the experience cards; experience descriptions written by Atin Mathur -->
-    <section class="sec" id="experience">
-      <div class="rail">
-        <div class="rnum">02</div>
-        <div class="rlbl">EXPERIENCE</div>
-        <span class="pb pb-rail rdot" aria-hidden="true"></span>
-      </div>
-      <div class="body">
-        <h2 class="h-sec">02 / Experience</h2>
-        <div class="exp-grid">
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <span class="exp-num">01</span>
-              <span class="exp-kicker">May 2026 &ndash; August 2026</span>
-            </div>
-            <h3 class="exp-title">CMU McLearn Lab</h3>
-            <p class="exp-role">Research Assistant</p>
-            <p class="exp-tags">LLMs &middot; Education &middot; HCI</p>
-            <p class="exp-desc">Developed and evaluated an LLM powered Socratic dialogue tutoring system targeting students' decimal misconceptions, under Prof. Bruce M. McLaren.</p>
-            <span class="pb pb-card" aria-hidden="true"></span>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <span class="exp-num">02</span>
-              <span class="exp-kicker">May 2026 &ndash; August 2026</span>
-            </div>
-            <h3 class="exp-title">Zetheta Algorithms</h3>
-            <p class="exp-role">AI Engineer Intern</p>
-            <p class="exp-tags">AI &middot; Agents &middot; Python</p>
-            <p class="exp-desc">Built an autonomous financial research agent that plans and executes multi step research tasks across 10+ tools, with a 3 layer memory system that held the hallucination rate under 2%.</p>
-            <span class="pb pb-card" aria-hidden="true"></span>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <span class="exp-num">03</span>
-              <span class="exp-kicker">October 2025 &ndash; February 2026</span>
-            </div>
-            <h3 class="exp-title">Connex AI</h3>
-            <p class="exp-role">Business Analyst Intern</p>
-            <p class="exp-tags">Data &middot; Python &middot; Healthcare</p>
-            <p class="exp-desc">Analyzed workforce data for 11 healthcare roles across all 50 states in Python to prioritize the product's state by state rollout.</p>
-            <span class="pb pb-card" aria-hidden="true"></span>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 03 · Projects ===== -->
-    <!-- used AI to build the projects section; icons are placeholder inline SVGs -->
-    <section class="sec" id="projects">
-      <div class="rail">
-        <div class="rnum">03</div>
-        <div class="rlbl">PROJECTS</div>
-        <span class="pb pb-rail rdot" aria-hidden="true"></span>
-      </div>
-      <div class="body">
-        <div class="proj-head">
-          <h2 class="h-sec">03 / Projects</h2>
-        </div>
-        <div class="proj-grid">
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- monitor / web icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8.5 21h7M12 17v4"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">This Portfolio Website</h3>
-            <div class="proj-tags"><span>Web</span><span>HTML</span><span>CSS</span></div>
-            <p class="proj-desc">The site you're looking at &mdash; a personal portfolio built from scratch and hosted on GitHub Pages.</p>
-            <a class="proj-link" href="https://github.com/atinm12/atinm12.github.io" target="_blank" rel="noopener">View source &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- puzzle / extension icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 1 4 0v1.5h3a1 1 0 0 1 1 1V10h1.5a2 2 0 1 1 0 4H18v3.5a1 1 0 0 1-1 1H14V20a2 2 0 1 1-4 0v-1.5H6.5a1 1 0 0 1-1-1V14H4a2 2 0 1 1 0-4h1.5V6.5a1 1 0 0 1 1-1H10Z"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">TailorTab</h3>
-            <div class="proj-tags"><span>AI</span><span>Product</span><span>Chrome</span></div>
-            <p class="proj-desc">An AI powered Chrome extension that replaces the new tab page with a personalized, live dashboard. Users describe what they want to see in natural language, and TailorTab finds a public API and turns the data into a widget. 3rd of 1,300+ participants at Mind the Product's World Product Day.</p>
-            <a class="proj-link" href="https://github.com/atinm12/TailorTab" target="_blank" rel="noopener">Explore &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- game controller icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5h11a3.5 3.5 0 0 1 3.4 4.3l-.9 4a2.2 2.2 0 0 1-3.9.8L14.5 15h-5l-1.6 2.6a2.2 2.2 0 0 1-3.9-.8l-.9-4A3.5 3.5 0 0 1 6.5 8.5Z"/><path d="M8 11v2.5M6.75 12.25h2.5M15.5 11.5h.01M17.5 13.5h.01"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Crossy Road</h3>
-            <div class="proj-tags"><span>Game</span><span>JavaScript</span><span>three.js</span></div>
-            <p class="proj-desc">A playable Crossy Road clone &mdash; hop across endless lanes, dodge the traffic, and rack up your score. Built with plain HTML/JS and three.js, no build step.</p>
-            <a class="proj-link" href="crossy-road/" target="_blank" rel="noopener">Play &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- sun-behind-cloud / weather icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.5" r="3"/><path d="M8 1.8v1.4M2.3 7.5h1.4M4.1 3.6l1 1M11.9 3.6l-1 1M8 13.2v-1.4"/><path d="M17.5 20H9a3.2 3.2 0 0 1-.5-6.36A4.2 4.2 0 0 1 16.7 13a3.5 3.5 0 0 1 .8 7Z"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Guess the Weather</h3>
-            <div class="proj-tags"><span>Web</span><span>API</span><span>JavaScript</span></div>
-            <p class="proj-desc">A live weather quiz powered by the Open-Meteo API &mdash; guess the city from its weather, the temperature, or which of two cities is hotter, across easy/medium/hard levels. No API key needed.</p>
-            <a class="proj-link" href="guess-the-weather/" target="_blank" rel="noopener">Play &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- chat bubble icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20.5l1.4-4.6A7.5 7.5 0 1 1 20 12.5Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Ask Atin</h3>
-            <div class="proj-tags"><span>AI</span><span>Flask</span><span>API</span></div>
-            <p class="proj-desc">A chatbot that answers questions about me. The page calls a Flask backend on Render, which sends your question to the OpenAI API and keeps the API key server-side.</p>
-            <a class="proj-link" href="ask-atin.html" target="_blank" rel="noopener">Chat &rarr;</a>
-            <a class="proj-link" href="https://github.com/atinm12/ask-atin-backend" target="_blank" rel="noopener">Source &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- calendar icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h3M8 16.5h6"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Classwork Organizer</h3>
-            <div class="proj-tags"><span>Web</span><span>Next.js</span><span>Canvas API</span></div>
-            <p class="proj-desc">A calendar that pulls every assignment and test from my Canvas account and from external course websites into one place, with day, week, and month views. Data refreshes hourly through GitHub Actions, which keeps the Canvas token server-side.</p>
-            <a class="proj-link" href="https://atinm12.github.io/classwork-organizer-integration/" target="_blank" rel="noopener">Open app &rarr;</a>
-            <a class="proj-link" href="https://github.com/atinm12/classwork-organizer-integration" target="_blank" rel="noopener">Source &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- spark / learning icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="2.5"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Riseva</h3>
-            <div class="proj-tags"><span>AI</span><span>EdTech</span><span>Design</span></div>
-            <p class="proj-desc">An AI teaching tool with 15 tunable parameters and real-time insight into student reasoning. 2nd of 60+ participants at ProdHacks.</p>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- search / magnifying glass icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Heard It</h3>
-            <div class="proj-tags"><span>Python</span><span>ChromaDB</span><span>Vector DB</span></div>
-            <p class="proj-desc">A command-line joke detector that finds near-duplicates by meaning, not by words. Paste a joke and it tells you if it&rsquo;s a repost, a reworded version of a known joke, or something new &mdash; even when no words overlap.</p>
-            <a class="proj-link" href="https://github.com/atinm12/heard-it" target="_blank" rel="noopener">View source &rarr;</a>
-          </article>
-
-          <article class="proj-card">
-            <div class="proj-icon" aria-hidden="true">
-              <!-- lightbulb icon -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>
-            </div>
-            <span class="pb pb-card" aria-hidden="true"></span>
-            <h3 class="proj-title">Idea Storer</h3>
-            <div class="proj-tags"><span>Mobile</span><span>React Native</span><span>Expo</span></div>
-            <p class="proj-desc">An iPhone app for saving ideas the second you have them and sorting them by topic. Built with Expo Router and TypeScript, with custom topics and on-device storage so nothing gets lost.</p>
-            <a class="proj-link" href="https://expo.dev/accounts/atinm12/projects/idea-storer/updates/52331b03-d4d4-4a59-9991-35e18545fffc" target="_blank" rel="noopener">Expo Go &rarr;</a>
-            <a class="proj-link" href="https://github.com/atinm12/idea-storer" target="_blank" rel="noopener">Source &rarr;</a>
-            <a class="proj-link" href="https://drive.google.com/file/d/1vwiblQi5k4Yi-UeUAIdtRb0nlhlV0IHK/view?usp=sharing" target="_blank" rel="noopener">Demo &rarr;</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 04 · Contact ===== -->
-    <!-- used AI to build the contact section; update the LinkedIn link with your profile URL -->
-    <section class="sec" id="contact">
-      <div class="rail">
-        <div class="rnum">04</div>
-        <div class="rlbl">CONTACT</div>
-        <span class="pb pb-rail rdot" aria-hidden="true"></span>
-      </div>
-      <div class="body">
-        <div class="contact-wrap">
-          <div class="contact-left">
-            <p class="contact-eyebrow">04 / CONTACT</p>
-            <h2 class="contact-h">Let's build<br>something.</h2>
-            <ul class="contact-links">
-              <li>
-                <a href="https://github.com/atinm12" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
-                  github.com/atinm12
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/atinmathur12/" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05c.53-1 1.83-2.05 3.76-2.05C20.7 8.6 22 10.3 22 13.4V21h-4v-6.75c0-1.61-.03-3.68-2.24-3.68-2.24 0-2.58 1.75-2.58 3.56V21H9V9Z"/></svg>
-                  linkedin.com/in/atinmathur12
-                </a>
-              </li>
-              <li>
-                <a href="mailto:atinm@andrew.cmu.edu">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-                  atinm@andrew.cmu.edu
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="court" aria-hidden="true">
-            <!-- Decorative pickleball court -->
-            <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="236" height="146" rx="2" fill="#faf9f0" stroke="#17281a" stroke-width="2"/>
-              <line x1="120" y1="2" x2="120" y2="148" stroke="#17281a" stroke-width="2"/>
-              <line x1="74" y1="2" x2="74" y2="148" stroke="#17281a" stroke-width="1.4"/>
-              <line x1="166" y1="2" x2="166" y2="148" stroke="#17281a" stroke-width="1.4"/>
-              <line x1="74" y1="75" x2="166" y2="75" stroke="#17281a" stroke-width="1.4"/>
-              <image href="pickleball.png" x="107" y="62" width="26" height="26"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
+      <div class="foldout-body" id="foldout-body" tabindex="-1"></div>
+    </div>
   </div>
 
-  <!-- Credits: page structure, styling, and layout developed with the help of AI (Claude),
-       based on a design mockup provided by Atin Mathur. All bio and experience text written by
-       Atin Mathur. Fonts: Anton & Space Mono via Google Fonts (SIL Open Font License).
-       Photo/LinkedIn/project links are placeholders to be filled in. -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>&copy; 2026 ATIN MATHUR</span>
-    </div>
-  </footer>
+  <!-- Live region for screen-reader page announcements -->
+  <div class="visually-hidden" aria-live="polite" id="live-region"></div>
 
-  <!-- used AI: highlight the nav link for the section currently in view (scroll-spy) -->
-  <script>
-    (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
-      var byId = {};
-      var sections = [];
-      links.forEach(function (a) {
-        var id = a.getAttribute('href').replace('#', '');
-        var section = id && document.getElementById(id);
-        if (section) { byId[id] = a; sections.push(section); }
-      });
-      if (!sections.length) { return; }
-
-      function update() {
-        // Trigger line ~35% down the viewport; the active section is the last one
-        // whose top has scrolled above that line.
-        var line = window.innerHeight * 0.35;
-        var currentId = sections[0].id;
-        for (var i = 0; i < sections.length; i++) {
-          if (sections[i].getBoundingClientRect().top <= line) { currentId = sections[i].id; }
-        }
-        // At the very bottom, the last section may never reach the line, so force it.
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-          currentId = sections[sections.length - 1].id;
-        }
-        links.forEach(function (a) { a.classList.remove('active'); });
-        if (byId[currentId]) { byId[currentId].classList.add('active'); }
-      }
-
-      // Throttle scroll handling with requestAnimationFrame for smooth performance.
-      var ticking = false;
-      function onScroll() {
-        if (!ticking) {
-          window.requestAnimationFrame(function () { update(); ticking = false; });
-          ticking = true;
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    })();
-  </script>
-
+  <!-- Content data, then the engine. The Supabase client is loaded lazily by
+       app.js only when config.js has real values, so the initial load stays fast. -->
+  <script src="content.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
