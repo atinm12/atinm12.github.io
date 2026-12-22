@@ -9,7 +9,8 @@
   --blue: #4f95fb;          /* sampled from the source illustration */
   --blue-deep: #2f6fd6;
   --blue-light: #7db0ff;
-  --ink: #0e1b33;           /* near-black headline text */
+  --ink: #0e1b33;           /* near-black (used elsewhere) */
+  --navy: #14306b;          /* dark blue — resting headline colour */
   --accent: #e8a62c;        /* amber/gold — hover colour; echoes the shoe gold */
   --serif: Georgia, "Times New Roman", serif;  /* headline font (system, no download) */
 }
@@ -90,7 +91,7 @@ body {
   margin: 0;
   max-width: 48vw;
   font-family: var(--serif);
-  color: var(--ink);
+  color: var(--navy);                    /* dark blue resting colour */
   font-size: clamp(26px, 3.6vw, 54px);   /* size of the "Hello! My name is" lead-in */
   font-weight: 500;
   line-height: 1.12;
@@ -103,10 +104,23 @@ body {
 
 /* the name reads larger + bolder than the lead-in; em units scale with the greeting */
 .hero__name {
+  display: inline-block;   /* required so the bounce transform applies */
   font-weight: 700;
   font-size: 1.5em;
   white-space: nowrap;     /* keep "Atin Mathur" together on one line */
 }
+
+/* soft one-time bounce when the page opens: a hop, a settle, a tiny second hop */
+@keyframes nameBounce {
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-0.22em); }
+  45%  { transform: translateY(0); }
+  62%  { transform: translateY(-0.07em); }
+  80%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+/* play once, after the greeting has faded/risen in (1.15s delay); `both` holds rest state */
+.loaded .hero__name { animation: nameBounce .85s ease-out 1.15s 1 both; }
 
 /* per-word hover: colour shift + slight lift/grow, ported from skylararce.com but
    using THIS site's easing curve so it matches the intro/parallax motion. */
@@ -199,8 +213,9 @@ body {
   .hero__character { transform: translateY(0); }
   @media (max-width: 720px) { .hero__character, .loaded .hero__character { transform: translate(50%, 0); } }
   .hero__cue span { animation: none; }
-  /* greeting shows with no slide; name still changes colour but doesn't lift */
+  /* greeting shows with no slide; name still changes colour but doesn't lift or bounce */
   .hero__greeting { transition: none; opacity: 1; transform: none; }
+  .loaded .hero__name { animation: none; }
   .hero__name .word { transition: none; }
   .hero__name .word:hover { transform: none; }
 }
