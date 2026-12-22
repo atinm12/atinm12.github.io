@@ -84,22 +84,38 @@ body {
    can't swallow hovers meant for the words (or the character). */
 .hero__intro { z-index: 3; pointer-events: none; }
 
-.hero__greeting {
+/* the copy block (greeting + bio) sits in the left column and reveals as one unit */
+.hero__copy {
   position: absolute;
-  left: 7vw; top: 26%;
-  margin: 0;
-  max-width: 48vw;
-  font-family: var(--serif);
-  color: #000;                           /* black resting colour */
-  font-size: clamp(26px, 3.6vw, 54px);   /* size of the "Hello! My name is" lead-in */
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  left: 7vw; top: 22%;
+  max-width: 44vw;
   /* intro state: hidden + lifted; revealed by .loaded (same easing as the character) */
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 1.1s ease, transform 1.2s cubic-bezier(.16, .84, .3, 1);
 }
+
+.hero__greeting {
+  margin: 0;
+  font-family: var(--serif);
+  color: #000;                           /* black lead-in + name */
+  font-size: clamp(26px, 3.6vw, 54px);   /* size of the "Hello! My name is" lead-in */
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* short bio: same serif, smaller + softer so the big black name stays the focus */
+.hero__bio {
+  margin-top: 1.1em;
+  max-width: 40ch;                       /* keep lines readable, not too wide */
+  font-family: var(--serif);
+  color: var(--ink);                     /* near-black navy; a step down from the name */
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.55;
+}
+.hero__bio p { margin: 0 0 0.7em; }
+.hero__bio p:last-child { margin-bottom: 0; }
 
 /* the name reads larger + bolder than the lead-in; em units scale with the greeting */
 .hero__name {
@@ -174,7 +190,7 @@ body {
 .loaded .hero__character { opacity: 1; transform: translateY(0); }
 .loaded .hero__shadow { opacity: 1; }
 .loaded .hero__cue { opacity: 1; }
-.loaded .hero__greeting { opacity: 1; transform: translateY(0); }
+.loaded .hero__copy { opacity: 1; transform: translateY(0); }
 
 /* ---------------- placeholder next section ---------------- */
 .next {
@@ -191,15 +207,20 @@ body {
 
 /* ---------------- mobile ---------------- */
 @media (max-width: 720px) {
-  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(72vh, 620px); }
+  /* smaller character so the headline + bio fit above it */
+  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(58vh, 520px); }
   .loaded .hero__character { transform: translate(50%, 0); }
   .hero__shadow { right: 50%; transform: translateX(50%); }
   .hero__accent { background: radial-gradient(46% 40% at 50% 42%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
-  /* greeting moves to a centered band above the character */
-  .hero__greeting {
-    left: 6vw; right: 6vw; top: 6%;
+  /* copy moves to a centered band at the top */
+  .hero__copy {
+    left: 6vw; right: 6vw; top: 5%;
     max-width: none; text-align: center;
-    font-size: clamp(22px, 6.2vw, 34px);
+  }
+  .hero__greeting { font-size: clamp(22px, 6.2vw, 34px); }
+  .hero__bio {
+    margin: 0.85em auto 0; max-width: 46ch;
+    font-size: clamp(12.5px, 3.4vw, 15px);
   }
 }
 
@@ -212,8 +233,8 @@ body {
   .hero__character { transform: translateY(0); }
   @media (max-width: 720px) { .hero__character, .loaded .hero__character { transform: translate(50%, 0); } }
   .hero__cue span { animation: none; }
-  /* greeting shows with no slide; name still changes colour but doesn't lift or bounce */
-  .hero__greeting { transition: none; opacity: 1; transform: none; }
+  /* copy shows with no slide; name still changes colour but doesn't lift or bounce */
+  .hero__copy { transition: none; opacity: 1; transform: none; }
   .loaded .hero__name { animation: none; }
   .hero__name .word { transition: none; }
   .hero__name .word:hover { transform: none; }
