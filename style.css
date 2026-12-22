@@ -117,6 +117,74 @@ body {
 .hero__bio p { margin: 0 0 0.7em; }
 .hero__bio p:last-child { margin-bottom: 0; }
 
+/* inline bio links: subtle underline, deep-red on hover (matches the name accent) */
+.hero__bio a {
+  pointer-events: auto;                /* layer is pointer-events:none; opt the links back in */
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(14, 27, 51, .4);
+  transition: color .2s, text-decoration-color .2s;
+}
+.hero__bio a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* quick-link buttons (resume / linkedin / email): outlined pills that fill on hover */
+.hero__actions {
+  margin-top: 1.6em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero__actions .btn {
+  pointer-events: auto;                /* layer is pointer-events:none; opt the links back in */
+  font-family: var(--serif);
+  font-size: clamp(14px, 1.05vw, 17px);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 20px;
+  border: 1.5px solid rgba(14, 27, 51, .35);
+  border-radius: 999px;
+  transition: color .2s, background .2s, border-color .2s,
+              transform .2s cubic-bezier(.16, .84, .3, 1);
+}
+.hero__actions .btn:hover {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------------- top navigation (hero + sub-pages) ---------------- */
+.site-nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding: 22px 7vw;
+  font-family: var(--serif);
+}
+.site-nav__home {
+  color: #000; text-decoration: none;
+  font-weight: 700; font-size: clamp(16px, 1.3vw, 20px); letter-spacing: -.01em;
+  transition: color .2s;
+}
+.site-nav__home:hover { color: var(--accent); }
+.site-nav__links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; gap: clamp(16px, 2vw, 34px);
+}
+.site-nav__links a {
+  color: var(--ink); text-decoration: none;
+  font-size: clamp(14px, 1.05vw, 17px);
+  transition: color .2s;
+}
+.site-nav__links a:hover { color: var(--accent); }
+/* current page gets marked + shown in the accent */
+.site-nav__links a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
 /* the name reads larger + bolder than the lead-in; em units scale with the greeting */
 .hero__name {
   display: inline-block;   /* required so the bounce transform applies */
@@ -153,8 +221,9 @@ body {
 /* ---------------- gradient overlays ---------------- */
 .hero__fade { position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; }
 .hero__fade--top {
-  top: 0; height: 160px;
-  background: linear-gradient(180deg, rgba(20,40,80,.45), rgba(20,40,80,0));
+  top: 0; height: 180px;
+  /* light sheen so the dark nav text reads clearly over it */
+  background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0));
 }
 /* bottom fade darkens as you scroll into the next section */
 .hero__fade--bottom {
@@ -205,16 +274,30 @@ body {
 .next__title { margin: 0; font-size: clamp(32px, 6vw, 72px); font-weight: 700; letter-spacing: -.02em; }
 .next__note { margin: 0; max-width: 46ch; color: #a7b8d6; font-size: 15px; }
 
+/* ---------------- placeholder sub-pages (about / experience / projects / contact) ---------------- */
+.page {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10vh 8vw;
+  background:
+    radial-gradient(120% 90% at 72% 18%, rgba(255,255,255,.14), rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, #5c9eff 0%, var(--blue) 46%, #4789ef 100%);
+  font-family: var(--serif);
+  color: #000;
+}
+.page__title { margin: 0; font-weight: 700; font-size: clamp(40px, 8vw, 96px); letter-spacing: -.02em; color: #000; }
+.page__note { margin: .8rem 0 0; color: var(--ink); font-size: clamp(16px, 1.4vw, 20px); max-width: 48ch; }
+
 /* ---------------- mobile ---------------- */
 @media (max-width: 720px) {
-  /* smaller character so the headline + bio fit above it */
-  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(58vh, 520px); }
+  /* smaller character so the nav + headline + bio fit above it */
+  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(52vh, 470px); }
   .loaded .hero__character { transform: translate(50%, 0); }
   .hero__shadow { right: 50%; transform: translateX(50%); }
   .hero__accent { background: radial-gradient(46% 40% at 50% 42%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
-  /* copy moves to a centered band at the top */
+  /* copy sits in a centered band below the nav */
   .hero__copy {
-    left: 6vw; right: 6vw; top: 5%;
+    left: 6vw; right: 6vw; top: 74px;
     max-width: none; text-align: center;
   }
   .hero__greeting { font-size: clamp(22px, 6.2vw, 34px); }
@@ -222,6 +305,13 @@ body {
     margin: 0.85em auto 0; max-width: 46ch;
     font-size: clamp(12.5px, 3.4vw, 15px);
   }
+  .hero__actions { justify-content: center; }
+
+  /* nav stacks + centers on small screens */
+  .site-nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 5vw 10px; }
+  .site-nav__home { width: 100%; text-align: center; font-size: 16px; }
+  .site-nav__links { width: 100%; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .site-nav__links a { font-size: 13px; }
 }
 
 /* ---------------- reduced motion ---------------- */
