@@ -29,6 +29,19 @@
              width="294" height="791" decoding="async">
         <div class="hero__shadow" aria-hidden="true"></div>
       </div>
+
+      <!-- greeting headline. This is a parallax layer too (data-speed), so hero.js
+           moves it on scroll automatically. The layer itself ignores the pointer
+           (CSS pointer-events:none) so its invisible full-size box can't steal hovers;
+           only the name words opt back in. Each name word is its own span so it can
+           change colour + lift on hover independently (skylararce.com-style). -->
+      <div class="parallax-layer hero__intro" data-speed="0.70">
+        <p class="hero__greeting">Hello! My name is
+          <span class="hero__name">
+            <span class="word">Atin</span> <span class="word">Mathur</span>
+          </span>
+        </p>
+      </div>
     </div>
 
     <!-- gradient overlays: top fade behind the (future) nav, bottom fade darkens on scroll -->
