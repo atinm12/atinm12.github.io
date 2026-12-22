@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Built with AI (Claude). Hero recreates andyhardy.co's intro reveal + multi-layer
+       scroll parallax, applied to a cut-out character over a blue field. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atin Mathur</title>
+  <meta name="description" content="Atin Mathur — portfolio.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Hero / initial screen ===== -->
+  <header class="hero" id="hero">
+    <!-- base blue field (sampled from the source illustration) -->
+    <div class="hero__bg" aria-hidden="true"></div>
+
+    <!-- parallax layers: each gets transform: translate3d(0, scrollY*data-speed, 0) in hero.js.
+         Higher data-speed = lags more = reads as further back. -->
+    <div class="hero__layers">
+      <!-- far background accent (soft glow) -->
+      <div class="parallax-layer hero__accent" data-speed="0.85" aria-hidden="true"></div>
+
+      <!-- the character (subject) -->
+      <div class="parallax-layer hero__figure" data-speed="0.55">
+        <img class="hero__character" src="character.png"
+             alt="Illustration of Atin Mathur waving hello"
+             width="294" height="791" decoding="async">
+        <div class="hero__shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- gradient overlays: top fade behind the (future) nav, bottom fade darkens on scroll -->
+    <div class="hero__fade hero__fade--top" aria-hidden="true"></div>
+    <div class="hero__fade hero__fade--bottom" aria-hidden="true"></div>
+
+    <!-- intro cover: lifts away on load -->
+    <div class="hero__cover" aria-hidden="true"></div>
+
+    <!-- scroll cue -->
+    <div class="hero__cue" aria-hidden="true"><span></span></div>
+  </header>
+
+  <!-- ===== Placeholder next section (so the parallax + darkening are visible) ===== -->
+  <!-- Replace this with real content in the upcoming full rebuild. -->
+  <section class="next" id="next">
+    <p class="next__eyebrow">Scroll</p>
+    <h2 class="next__title">More coming soon.</h2>
+    <p class="next__note">This section is a placeholder — it's here so the hero's
+      parallax and darkening have something to scroll into.</p>
+  </section>
+
+  <script src="hero.js" defer></script>
+</body>
+</html>

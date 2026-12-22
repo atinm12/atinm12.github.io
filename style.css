@@ -1,0 +1,152 @@
+/*
+ * style.css — hero for Atin Mathur's portfolio.
+ * Recreates andyhardy.co's intro reveal + multi-layer scroll parallax with a
+ * cut-out character over a blue field. Built with AI (Claude).
+ */
+
+/* ---------------- tokens / base ---------------- */
+:root {
+  --blue: #4f95fb;          /* sampled from the source illustration */
+  --blue-deep: #2f6fd6;
+  --blue-light: #7db0ff;
+  --ink: #0e1b33;
+}
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--blue);
+  color: #fff;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------------- hero ---------------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  /* 0 -> 1 across the first viewport of scroll; set by hero.js, drives darkening */
+  --scroll-progress: 0;
+}
+
+.hero__bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(120% 90% at 72% 18%, rgba(255,255,255,.14), rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, #5c9eff 0%, var(--blue) 46%, #4789ef 100%);
+}
+
+.hero__layers { position: absolute; inset: 0; z-index: 1; }
+
+.parallax-layer {
+  position: absolute; inset: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* far background accent — a soft glow, reads as depth behind the subject */
+.hero__accent {
+  z-index: 1;
+  background: radial-gradient(38% 42% at 34% 46%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%);
+}
+
+/* subject */
+.hero__figure { z-index: 2; }
+.hero__character {
+  position: absolute;
+  right: 7vw; bottom: 0;
+  height: min(94vh, 860px);
+  width: auto;
+  /* intro state (before body.loaded): hidden + lifted */
+  opacity: 0;
+  transform: translateY(46px);
+  transition: opacity 1.1s ease, transform 1.2s cubic-bezier(.16,.84,.3,1);
+  filter: drop-shadow(0 24px 40px rgba(16,32,70,.28));
+}
+.hero__shadow {
+  position: absolute;
+  right: 7vw; bottom: 2.2vh;
+  width: min(30vh, 280px); height: 26px;
+  transform: translateX(28%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(14,27,51,.38), rgba(14,27,51,0) 70%);
+  opacity: 0;
+  transition: opacity 1.2s ease .15s;
+}
+
+/* ---------------- gradient overlays ---------------- */
+.hero__fade { position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; }
+.hero__fade--top {
+  top: 0; height: 160px;
+  background: linear-gradient(180deg, rgba(20,40,80,.45), rgba(20,40,80,0));
+}
+/* bottom fade darkens as you scroll into the next section */
+.hero__fade--bottom {
+  bottom: 0; height: 70%;
+  background: linear-gradient(180deg, rgba(10,18,36,0) 0%, rgba(10,18,36,.65) 70%, rgba(10,18,36,.92) 100%);
+  opacity: calc(var(--scroll-progress) * 1.05);
+}
+
+/* ---------------- intro cover ---------------- */
+.hero__cover {
+  position: absolute; inset: 0; z-index: 6;
+  background: var(--blue);
+  transform: translateY(0);
+  transition: transform 1.05s cubic-bezier(.76,0,.24,1) .05s;
+}
+
+/* ---------------- scroll cue ---------------- */
+.hero__cue {
+  position: absolute; left: 50%; bottom: 26px; z-index: 5;
+  width: 24px; height: 38px; margin-left: -12px;
+  border: 2px solid rgba(255,255,255,.7); border-radius: 14px;
+  opacity: 0; transition: opacity .8s ease 1s;
+}
+.hero__cue span {
+  position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px;
+  background: #fff; border-radius: 2px;
+  animation: cue 1.6s ease-in-out infinite;
+}
+@keyframes cue { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(10px); opacity: .3; } }
+
+/* ---------------- loaded state (intro reveal) ---------------- */
+.loaded .hero__cover { transform: translateY(-101%); }
+.loaded .hero__character { opacity: 1; transform: translateY(0); }
+.loaded .hero__shadow { opacity: 1; }
+.loaded .hero__cue { opacity: 1; }
+
+/* ---------------- placeholder next section ---------------- */
+.next {
+  position: relative; z-index: 1;
+  min-height: 90vh;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 10px; padding: 10vh 8vw;
+  background: #0e1b33;
+  color: #eaf1ff;
+}
+.next__eyebrow { margin: 0; letter-spacing: .3em; text-transform: uppercase; font-size: 12px; color: #7db0ff; }
+.next__title { margin: 0; font-size: clamp(32px, 6vw, 72px); font-weight: 700; letter-spacing: -.02em; }
+.next__note { margin: 0; max-width: 46ch; color: #a7b8d6; font-size: 15px; }
+
+/* ---------------- mobile ---------------- */
+@media (max-width: 720px) {
+  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(72vh, 620px); }
+  .loaded .hero__character { transform: translate(50%, 0); }
+  .hero__shadow { right: 50%; transform: translateX(50%); }
+  .hero__accent { background: radial-gradient(46% 40% at 50% 42%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
+  .spark--1 { left: 20%; top: 26%; } .spark--2 { left: 16%; top: 32%; } .spark--3 { left: 24%; top: 33%; }
+}
+
+/* ---------------- reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__character, .hero__shadow, .hero__cue { transition: none; }
+  .hero__cover { display: none; }
+  .hero__character { opacity: 1; transform: translateY(0); }
+  .hero__shadow, .hero__cue { opacity: 1; }
+  .hero__character { transform: translateY(0); }
+  @media (max-width: 720px) { .hero__character, .loaded .hero__character { transform: translate(50%, 0); } }
+  .hero__cue span { animation: none; }
+}
