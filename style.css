@@ -58,16 +58,31 @@ body {
 
 /* subject */
 .hero__figure { z-index: 2; }
-.hero__character {
+/* wrapper: holds the two character layers; carries the intro reveal + positioning
+   so the hand layer is free to use its own transform (the wave rotation).
+   --tx handles mobile centering, --rise the intro lift — both in one transform. */
+.hero__figure-inner {
   position: absolute;
   right: 7vw; bottom: 0;
   height: min(94vh, 860px);
-  width: auto;
-  /* intro state (before body.loaded): hidden + lifted */
-  opacity: 0;
-  transform: translateY(46px);
+  width: auto;                 /* shrink-wraps the body image */
+  --tx: 0px; --rise: 46px;
+  opacity: 0;                  /* intro state: hidden + lifted */
+  transform: translate(var(--tx), var(--rise));
   transition: opacity 1.1s ease, transform 1.2s cubic-bezier(.16,.84,.3,1);
+}
+/* body image defines the size; hand image stacks exactly on top of it */
+.hero__character--body {
+  display: block;
+  height: 100%; width: auto;
   filter: drop-shadow(0 24px 40px rgba(16,32,70,.28));
+}
+.hero__character--hand {
+  position: absolute; top: 0; left: 0;
+  height: 100%; width: auto;
+  transform-origin: 32% 21%;   /* the wrist, in image coords (pivot of the wave) */
+  transform: rotate(var(--wave, 0deg));
+  will-change: transform;
 }
 .hero__shadow {
   position: absolute;
@@ -269,7 +284,7 @@ body {
 
 /* ---------------- loaded state (intro reveal) ---------------- */
 .loaded .hero__cover { transform: translateY(-101%); }
-.loaded .hero__character { opacity: 1; transform: translateY(0); }
+.loaded .hero__figure-inner { opacity: 1; --rise: 0px; }
 .loaded .hero__shadow { opacity: 1; }
 .loaded .hero__cue { opacity: 1; }
 .loaded .hero__copy { opacity: 1; transform: translateY(0); }
@@ -304,8 +319,7 @@ body {
 /* ---------------- mobile ---------------- */
 @media (max-width: 720px) {
   /* smaller character so the nav + headline + tagline + bio fit above it */
-  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(46vh, 420px); }
-  .loaded .hero__character { transform: translate(50%, 0); }
+  .hero__figure-inner { right: 50%; --tx: 50%; height: min(46vh, 420px); }
   .hero__shadow { right: 50%; transform: translateX(50%); }
   .hero__accent { background: radial-gradient(46% 40% at 50% 42%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
   /* copy sits in a centered band below the nav */
@@ -329,12 +343,12 @@ body {
 
 /* ---------------- reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
-  .hero__character, .hero__shadow, .hero__cue { transition: none; }
+  .hero__figure-inner, .hero__shadow, .hero__cue { transition: none; }
   .hero__cover { display: none; }
-  .hero__character { opacity: 1; transform: translateY(0); }
+  .hero__figure-inner { opacity: 1; --rise: 0px; }
   .hero__shadow, .hero__cue { opacity: 1; }
-  .hero__character { transform: translateY(0); }
-  @media (max-width: 720px) { .hero__character, .loaded .hero__character { transform: translate(50%, 0); } }
+  .hero__character--hand { transform: none; }   /* no scroll wave */
+  @media (max-width: 720px) { .hero__figure-inner { --tx: 50%; } }
   .hero__cue span { animation: none; }
   /* copy shows with no slide; name still changes colour but doesn't lift or bounce */
   .hero__copy { transition: none; opacity: 1; transform: none; }
