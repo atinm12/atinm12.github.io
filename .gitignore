@@ -1,0 +1,3 @@
+# Source videos used to build animation frames — never publish these with the site
+*.mp4
+*.mov

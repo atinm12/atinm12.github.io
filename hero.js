@@ -8,14 +8,38 @@
 
   var hero = document.getElementById("hero");
   var layers = Array.prototype.slice.call(document.querySelectorAll(".parallax-layer"));
-  var hand = document.querySelector(".hero__character--hand");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Scroll-driven wave: the hand rotates about the wrist as a function of scroll
-  // POSITION (so stopping scroll holds the pose). ~2.5 back-and-forth sweeps across
-  // the first viewport, ±WAVE_AMP degrees.
-  var WAVE_AMP = 15;      // degrees
-  var WAVE_CYCLES = 2.5;  // oscillations across one viewport of scroll
+  // ----- frame-based hand wave, driven by scroll POSITION -----
+  // The character <img> src is swapped through frames/wave-00..(N-1).webp. At the
+  // top the resting frame (0) shows, still; scrolling steps through the frames and
+  // loops, so the hand waves while scrolling and holds in place when scrolling stops.
+  var charImg = document.getElementById("hero-character");
+  var FRAME_COUNT = 24;
+  var SCROLL_PER_FRAME = 12;   // px of scroll per frame step: RAISE to slow the wave, LOWER to speed it up
+  var TOP_THRESHOLD = 10;      // below this scrollY, stay on the resting frame
+  var framesReady = false;     // true once every frame is preloaded (prevents flicker)
+  var frameImgs = [];
+  var curFrame = -1;
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  (function preload() {
+    var loaded = 0;
+    for (var i = 0; i < FRAME_COUNT; i++) {
+      var im = new Image();
+      im.onload = im.onerror = function () {
+        if (++loaded === FRAME_COUNT) { framesReady = true; update(); }
+      };
+      im.src = "frames/wave-" + pad2(i) + ".webp";
+      frameImgs.push(im);
+    }
+  })();
+
+  function setFrame(idx) {
+    if (!framesReady || !charImg || idx === curFrame) return;
+    curFrame = idx;
+    charImg.src = frameImgs[idx].src;   // cached => instant swap, no network, no flicker
+  }
 
   // ----- intro reveal: flip body.loaded once the page is ready -----
   function reveal() {
@@ -47,10 +71,13 @@
     var progress = Math.min(1, Math.max(0, y / vh));
     hero.style.setProperty("--scroll-progress", progress.toFixed(3));
 
-    // wave the hand as they scroll (held in place when not scrolling)
-    if (hand && !reduce.matches) {
-      var angle = WAVE_AMP * Math.sin(progress * WAVE_CYCLES * 2 * Math.PI);
-      hand.style.setProperty("--wave", angle.toFixed(2) + "deg");
+    // frame-based hand wave, driven by scroll POSITION (holds when not scrolling)
+    if (charImg) {
+      if (reduce.matches || y < TOP_THRESHOLD) {
+        setFrame(0);                 // resting frame: at the top, or reduced-motion
+      } else if (y < vh) {           // only animate while the hero is still visible
+        setFrame(Math.floor((y - TOP_THRESHOLD) / SCROLL_PER_FRAME) % FRAME_COUNT);
+      }
     }
   }
 
@@ -62,9 +89,8 @@
   function onReduceChange() {
     if (reduce.matches) {
       for (var i = 0; i < layers.length; i++) layers[i].style.transform = "";
-      if (hand) hand.style.removeProperty("--wave");
     }
-    update();
+    update();   // re-evaluates the frame (forces resting frame under reduced motion)
   }
   if (reduce.addEventListener) reduce.addEventListener("change", onReduceChange);
   else if (reduce.addListener) reduce.addListener(onReduceChange); // older Safari

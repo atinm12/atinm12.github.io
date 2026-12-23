@@ -33,19 +33,14 @@
       <!-- far background accent (soft glow) -->
       <div class="parallax-layer hero__accent" data-speed="0.85" aria-hidden="true"></div>
 
-      <!-- the character (subject). Split into two stacked layers so the hand can
-           wave independently: the body (hand removed) + the hand, which pivots at
-           the wrist via --wave (set from scroll position in hero.js). AI-generated
-           split of character.png. -->
+      <!-- the character (subject). A single frame image whose src is swapped by
+           hero.js to play a frame-based hand wave driven by scroll position
+           (frames/wave-00..23.webp, AI-built from a waving video over character.png).
+           Starts on frame 0 (the resting wave). -->
       <div class="parallax-layer hero__figure" data-speed="0.55">
-        <div class="hero__figure-inner">
-          <img class="hero__character hero__character--body" src="character-body.png"
-               alt="Illustration of Atin Mathur waving hello"
-               width="294" height="791" decoding="async">
-          <img class="hero__character hero__character--hand" src="character-hand.png"
-               alt="" aria-hidden="true"
-               width="294" height="791" decoding="async">
-        </div>
+        <img class="hero__character" id="hero-character" src="frames/wave-00.webp"
+             alt="Illustration of Atin Mathur waving hello"
+             width="294" height="791" decoding="async">
         <div class="hero__shadow" aria-hidden="true"></div>
       </div>
 
