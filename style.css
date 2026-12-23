@@ -105,6 +105,19 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* credential eyebrow under the name: small, uppercase (via transform), letter-spaced,
+   muted so the big black name stays dominant */
+.hero__tagline {
+  margin: .55em 0 0;
+  font-family: var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: clamp(11px, .95vw, 14px);
+  font-weight: 600;
+  color: var(--ink);
+  opacity: .72;
+}
+
 /* short bio: same serif, smaller + softer so the big black name stays the focus */
 .hero__bio {
   margin-top: 1.1em;
@@ -290,8 +303,8 @@ body {
 
 /* ---------------- mobile ---------------- */
 @media (max-width: 720px) {
-  /* smaller character so the nav + headline + bio fit above it */
-  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(52vh, 470px); }
+  /* smaller character so the nav + headline + tagline + bio fit above it */
+  .hero__character { right: 50%; transform: translate(50%, 46px); height: min(46vh, 420px); }
   .loaded .hero__character { transform: translate(50%, 0); }
   .hero__shadow { right: 50%; transform: translateX(50%); }
   .hero__accent { background: radial-gradient(46% 40% at 50% 42%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%); }
